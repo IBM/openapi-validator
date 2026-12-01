@@ -1,3 +1,13 @@
+## ibm-openapi-validator [1.38.10](https://github.com/IBM/openapi-validator/compare/ibm-openapi-validator@1.38.9...ibm-openapi-validator@1.38.10) (2026-12-01)
+
+
+
+
+
+### Dependencies
+
+* **@ibm-cloud/openapi-ruleset:** upgraded to 1.33.19
+
 ## ibm-openapi-validator [1.38.9](https://github.com/IBM/openapi-validator/compare/ibm-openapi-validator@1.38.8...ibm-openapi-validator@1.38.9) (2026-11-09)
 
 
