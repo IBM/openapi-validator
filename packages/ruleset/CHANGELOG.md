@@ -1,3 +1,10 @@
+## @ibm-cloud/openapi-ruleset [1.33.19](https://github.com/IBM/openapi-validator/compare/@ibm-cloud/openapi-ruleset@1.33.18...@ibm-cloud/openapi-ruleset@1.33.19) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump packages to avoid CVEs ([#868](https://github.com/IBM/openapi-validator/issues/868)) ([386dfb1](https://github.com/IBM/openapi-validator/commit/386dfb11a8670f62552a3783efa1dac2dd817726))
+
 ## @ibm-cloud/openapi-ruleset [1.33.18](https://github.com/IBM/openapi-validator/compare/@ibm-cloud/openapi-ruleset@1.33.17...@ibm-cloud/openapi-ruleset@1.33.18) (2026-11-09)
 
 
