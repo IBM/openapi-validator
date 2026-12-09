@@ -87,4 +87,25 @@ describe('Utility function: getResourceSpecificSiblingPath', () => {
     const apidef = 'wrong';
     expect(getResourceSpecificSiblingPath(path, apidef)).toBeUndefined();
   });
+
+  it('should treat regex metacharacters in the path as plain text and not hang', () => {
+    const path = '/v1/(a+)+';
+    const apidef = {
+      paths: {
+        '/v1/(a+)+': {
+          post: {},
+        },
+        '/v1/(a+)+/{id}': {
+          get: {},
+        },
+        '/v1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaX/{id}': {
+          get: {},
+        },
+      },
+    };
+
+    const start = Date.now();
+    expect(getResourceSpecificSiblingPath(path, apidef)).toBe('/v1/(a+)+/{id}');
+    expect(Date.now() - start).toBeLessThan(2000);
+  });
 });

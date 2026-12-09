@@ -10,7 +10,7 @@ const {
   isObject,
   getUnresolvedSpec,
 } = require('@ibm-cloud/openapi-ruleset-utilities');
-const { LoggerFactory } = require('../utils');
+const { getResourceSpecificSiblingPath, LoggerFactory } = require('../utils');
 
 let ruleId;
 let logger;
@@ -113,10 +113,7 @@ function isListOperation(operation, path, apidef) {
   }
 
   // 3. Is there a sibling path that ends in a path param reference?
-  const siblingPathRE = new RegExp(`^${path}/{[^{}/]+}$`);
-  const siblingPath = Object.keys(apidef.paths).find(p =>
-    siblingPathRE.test(p)
-  );
+  const siblingPath = getResourceSpecificSiblingPath(path, apidef);
 
   return !!siblingPath;
 }

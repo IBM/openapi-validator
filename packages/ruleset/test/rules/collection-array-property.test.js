@@ -110,5 +110,42 @@ describe(`Spectral rule: ${ruleId}`, () => {
         'paths./v1/movies.get.responses.200.content.application/json.schema'
       );
     });
+
+    it('should not hang on a path that looks like a catastrophic regex', async () => {
+      const testDocument = makeCopy(rootDocument);
+      // A GET on the hostile path makes the rule look for a sibling path.
+      testDocument.paths['/v1/(a+)+'] = {
+        get: {
+          operationId: 'get_movies',
+          responses: {
+            200: {
+              description: 'ok',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                  },
+                },
+              },
+            },
+          },
+        },
+      };
+      testDocument.paths['/v1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaX/{id}'] = {
+        get: {
+          operationId: 'get_movie',
+          responses: {
+            200: {
+              description: 'ok',
+            },
+          },
+        },
+      };
+
+      const start = Date.now();
+      const results = await testRule(ruleId, rule, testDocument);
+      expect(Date.now() - start).toBeLessThan(2000);
+      expect(results).toHaveLength(0);
+    });
   });
 });

@@ -198,8 +198,7 @@ function getDefaultUrl(server) {
         const varName = variable[0];
         const varObj = variable[1];
         if (varName && varObj && varObj.default) {
-          const varRefRE = new RegExp('{' + varName + '}', 'g');
-          urlString = urlString.replace(varRefRE, varObj.default);
+          urlString = urlString.replaceAll('{' + varName + '}', varObj.default);
         }
       }
     }
