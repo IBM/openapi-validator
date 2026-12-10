@@ -49,6 +49,7 @@
     "proxy-agent": "6.3.0",
     "micromatch": "4.0.8",
     "jsonpath-plus": "10.3.0",
-    "rollup": "2.80.0"
+    "rollup": "2.80.0",
+    "cross-spawn": "7.1.0"
   }
 }
