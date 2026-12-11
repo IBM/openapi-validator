@@ -4,6 +4,7 @@
  */
 
 const { isObject } = require('@ibm-cloud/openapi-ruleset-utilities');
+const { escapeRegExp } = require('lodash');
 
 /**
  * Given a "generic" resource path string (e.g. '/foo'), look for a
@@ -26,7 +27,7 @@ function getResourceSpecificSiblingPath(path, apidef) {
     return;
   }
 
-  const siblingPathRE = new RegExp(`^${path}/{[^{}/]+}$`);
+  const siblingPathRE = new RegExp(`^${escapeRegExp(path)}/{[^{}/]+}$`);
   return Object.keys(apidef.paths).find(p => siblingPathRE.test(p));
 }
 

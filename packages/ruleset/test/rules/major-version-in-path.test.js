@@ -152,4 +152,23 @@ describe(`Spectral rule: ${ruleId}`, () => {
     expect(validation.path).toStrictEqual(['paths']);
     expect(validation.severity).toBe(severityCodes.warning);
   });
+
+  it('should treat regex metacharacters in a server variable name as plain text and not hang', async () => {
+    const testDocument = makeCopy(rootDocument);
+    testDocument.servers = [
+      {
+        url: 'https://some-madeup-url.com/{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaX}/v1',
+        variables: {
+          '(a+)+': {
+            default: 'foo',
+          },
+        },
+      },
+    ];
+
+    const start = Date.now();
+    const results = await testRule(ruleId, rule, testDocument);
+    expect(Date.now() - start).toBeLessThan(2000);
+    expect(results).toHaveLength(0);
+  });
 });
