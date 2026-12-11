@@ -1,3 +1,10 @@
+## @ibm-cloud/openapi-ruleset [1.33.20](https://github.com/IBM/openapi-validator/compare/@ibm-cloud/openapi-ruleset@1.33.19...@ibm-cloud/openapi-ruleset@1.33.20) (2026-12-11)
+
+
+### Bug Fixes
+
+* stop building regexes from document text ([#879](https://github.com/IBM/openapi-validator/issues/879)) ([500e260](https://github.com/IBM/openapi-validator/commit/500e260a935761d5f95dbe1cab8e1e30c5803137))
+
 ## @ibm-cloud/openapi-ruleset [1.33.19](https://github.com/IBM/openapi-validator/compare/@ibm-cloud/openapi-ruleset@1.33.18...@ibm-cloud/openapi-ruleset@1.33.19) (2026-12-01)
 
 
