@@ -31,19 +31,20 @@
     "format-readme-toc": "npx -y markdown-toc --maxdepth 5 -i README.md",
     "generate-utilities-docs": "scripts/generate-utilities-docs.js",
     "generate-utilities-types": "npm run generate-types -w packages/utilities",
-    "update-utilities": "npm run generate-utilities-docs && npm run generate-utilities-types"
+    "update-utilities": "npm run generate-utilities-docs && npm run generate-utilities-types",
+    "update-dependencies": "npx npm-check-updates -u && npm update --save"
   },
   "devDependencies": {
-    "@semantic-release/changelog": "6.0.3",
-    "@semantic-release/git": "10.0.1",
-    "@semantic-release/npm": "13.1.5",
-    "eslint": "8.57.1",
-    "eslint-config-prettier": "8.10.2",
+    "@semantic-release/changelog": "7.0.0",
+    "@semantic-release/git": "11.0.1",
+    "@semantic-release/npm": "13.2.0",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
-    "jest": "29.7.0",
+    "jest": "30.5.2",
     "jsdoc": "4.0.5",
     "mustache": "4.2.0",
-    "semantic-release": "25.0.9"
+    "semantic-release": "26.0.2"
   },
   "overrides": {
     "proxy-agent": "6.3.0",
